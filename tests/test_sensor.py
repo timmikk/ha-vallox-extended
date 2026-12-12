@@ -291,6 +291,7 @@ async def test_operating_modes_and_diagnostics(hass):
             "A_CYC_POST_HEATER_WINTER_SETPOINT": 5.0,
             "A_CYC_STATE": 0,  # Home profile
             "A_CYC_BOOST_TIMER": 45,  # Boost active with 45 mins
+            "A_CYC_BOOST_TIMER_ENABLED": 1,
         }
     )
 
@@ -339,3 +340,16 @@ async def test_operating_modes_and_diagnostics(hass):
     assert state is not None
     assert state.state == "45"
     assert state.attributes["unit_of_measurement"] == "min"
+
+
+def test_profile_duration_respects_timer_switch():
+    """An active profile with its timer disabled has no remaining duration."""
+    from custom_components.vallox_extended.coordinator import ValloxExtendedData
+
+    for name in ("BOOST", "FIREPLACE", "EXTRA"):
+        metrics = {f"A_CYC_{name}_TIMER": 45, f"A_CYC_{name}_TIMER_ENABLED": 1}
+        data = ValloxExtendedData(metrics).metric_data
+        assert data.get_remaining_profile_duration(data.profile) == 45
+        metrics[f"A_CYC_{name}_TIMER_ENABLED"] = 0
+        data = ValloxExtendedData(metrics).metric_data
+        assert data.get_remaining_profile_duration(data.profile) is None
