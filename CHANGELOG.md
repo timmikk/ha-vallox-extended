@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-12
+
+### Changed
+
+- Require Home Assistant 2026.12 and vallox-websocket-api 7.0.0 to match its built-in Vallox integration (infra task #355).
+
 ## [0.2.0] - 2026-10-28
 
 ### Added

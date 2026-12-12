@@ -6,7 +6,9 @@ Home Assistant custom integration. Development happens on
 [git.clo.dy.fi/timo/ha-vallox-extended](https://git.clo.dy.fi/timo/ha-vallox-extended);
 the public GitHub mirror at
 [timmikk/ha-vallox-extended](https://github.com/timmikk/ha-vallox-extended) is
-HACS-installable. See `info.md` for install/rollback instructions.
+HACS-installable. Version 0.2.1 requires Home Assistant 2026.12 or later.
+Use version 0.2.0 with Home Assistant 2026.5. See `info.md` for
+install/rollback instructions.
 
 ## Development
 
